@@ -4,7 +4,7 @@ const USER_AGENT = "polar-ingestion (open data platform, contact via repository)
 const MAX_ATTEMPTS = 6;
 const MAX_RETRY_WAIT_MS = 16_000;
 // the website and the API gateway sometimes answer 500 or 504 for a few minutes, so a request without a
-// fallback (a page or a list) is retried for about five minutes
+// fallback (a page, a list or a bulk file) is retried for about five minutes
 const LONG_OUTAGE_MAX_ATTEMPTS = 11;
 const LONG_OUTAGE_MAX_RETRY_WAIT_MS = 60_000;
 const PAUSE_BETWEEN_REQUESTS_MS = 100;
@@ -91,7 +91,7 @@ export async function fetchResumable(url: string, accept: string): Promise<Buffe
                 console.log(`${url}: connection closed at ${receivedBytes} of ${totalBytes} bytes, resuming`);
             }
         }
-    });
+    }, LONG_OUTAGE_MAX_ATTEMPTS, LONG_OUTAGE_MAX_RETRY_WAIT_MS);
 
     return Buffer.concat(chunks);
 }

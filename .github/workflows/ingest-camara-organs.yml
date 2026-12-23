@@ -35,4 +35,10 @@ jobs:
 
             - run: pnpm db:generate
 
+            # pending migrations are applied before the adapter runs, so the schema never falls behind the code;
+            # DIRECT_DATABASE_URL is only needed when DATABASE_URL is the pooled connection
+            - run: pnpm --filter @polar/db migrate:deploy
+              env:
+                  DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL || secrets.DATABASE_URL }}
+
             - run: pnpm ingest camara-organs

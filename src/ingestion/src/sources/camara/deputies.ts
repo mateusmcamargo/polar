@@ -12,6 +12,9 @@ const WRITE_BATCH_SIZE = 5000;
 // beyond this the API itself is failing, and the run stops instead of keeping old details
 const MAX_DETAILS_FROM_DATABASE = 10;
 const TRANSACTION_TIMEOUT_MS = 10 * 60 * 1000;
+// the database suspends during the minutes of API requests and can take over 30 seconds to wake up;
+// the default wait for the transaction to start is 2 seconds
+const TRANSACTION_MAX_WAIT_MS = 60 * 1000;
 
 interface PartyListItem {
     id: number;
@@ -300,7 +303,7 @@ export const camaraDeputiesAdapter: SourceAdapter<
                     await transaction.deputyStatusChange.createMany({ data: batch });
                 }
             },
-            { timeout: TRANSACTION_TIMEOUT_MS },
+            { maxWait: TRANSACTION_MAX_WAIT_MS, timeout: TRANSACTION_TIMEOUT_MS },
         );
 
         return {
