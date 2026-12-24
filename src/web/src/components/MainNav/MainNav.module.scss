@@ -17,11 +17,17 @@ nav.topNav {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
-        padding: 0 var(--space-4);
+        // from 900 px to the full layout the six links, the logo and the tools share a narrow bar
+        padding: 0 var(--space-2);
         border-radius: var(--radius-small);
         color: var(--color-fg-2);
         font-size: var(--text-label);
         text-decoration: none;
+
+        @include from("large") {
+            padding: 0 var(--space-4);
+        }
+
         &:hover {
             background: var(--color-panel-2);
         }
@@ -54,8 +60,9 @@ nav.bottomNav {
 
     ul.list {
         display: grid;
-        // a column never gets narrower than its longest label ("Governantes"), the others share the rest
-        grid-template-columns: repeat(6, minmax(max-content, 1fr));
+        // each column is as wide as its label and the room left is shared by the six in equal parts, so the gap between two labels
+        // is always the same. Columns of equal width would make "Deputados" touch "Governantes"
+        grid-template-columns: repeat(6, auto);
     }
 
     a.link {
@@ -67,15 +74,15 @@ nav.bottomNav {
         height: var(--bottom-nav-height);
         padding-inline: 0;
         text-align: center;
+        color: var(--color-fg-3);
+        font-size: var(--text-micro);
+        text-decoration: none;
 
-        // six labels share 360 px phones, where "Governantes" needs about 80 px at 14 px and a column has about 69 px
+        // at 14 px the six labels take almost the whole width of a 360 px phone and would read as one line
         @media (max-width: 399px) {
             font-size: 0.75rem;
             letter-spacing: -0.01em;
         }
-        color: var(--color-fg-3);
-        font-size: var(--text-micro);
-        text-decoration: none;
 
         &[aria-current="page"] {
             color: var(--color-fg);
@@ -94,6 +101,11 @@ nav.bottomNav {
         width: 48px;
         height: 30px;
         border-radius: var(--radius-small);
+
+        // the smallest phones: the box of the short labels gives room to the gap between the long ones
+        @media (max-width: 359px) {
+            width: 40px;
+        }
 
         svg {
             width: 24px;

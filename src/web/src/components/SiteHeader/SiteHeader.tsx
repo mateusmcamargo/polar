@@ -106,7 +106,7 @@ export function SiteHeader() {
             <div className={styles.bar}>
                 <div className={styles.left}>
                     <div className={styles.brand}>
-                        <Logo />
+                        <Logo isMarkOnPhones={hasMap} />
                     </div>
                     {hasMap && (
                         <button

@@ -63,13 +63,12 @@ header.header {
         }
     }
 
-    // what the left side shows: the logo, the section being read, or the title of the glossary
+    // what the left side shows: the logo, the mark with the section being read, or the title of the glossary
     div.brand {
         display: flex;
         align-items: center;
     }
 
-    &[data-map="true"] div.brand,
     &[data-panel="glossary"] div.brand {
         display: none;
 
@@ -84,7 +83,7 @@ header.header {
         flex-direction: column;
         justify-content: center;
         min-width: 0;
-        padding: var(--space-1) var(--space-2) var(--space-1) 0;
+        padding: var(--space-1) var(--space-2);
         border: 0;
         background: transparent;
         color: var(--color-fg);
@@ -120,8 +119,9 @@ header.header {
             text-overflow: ellipsis;
             white-space: nowrap;
 
-            // the icon of the section being read
+            // the icon of the section being read, on the same line as its name
             svg {
+                display: inline;
                 width: 16px;
                 height: 16px;
                 margin-right: var(--space-2);
@@ -169,6 +169,7 @@ header.header {
 
         @include from("medium") {
             display: flex;
+            flex: none;
             align-items: center;
             gap: var(--space-2);
         }
