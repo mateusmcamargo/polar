@@ -155,7 +155,7 @@ export function VoteSearch({ data, summaryPropositionIds }: Readonly<VoteSearchP
                         type="search"
                         autoComplete="off"
                         spellCheck={false}
-                        placeholder="Exemplo: 66/2023 ou aposentadoria"
+                        placeholder="Exemplo: 66/2023 ou saúde"
                         value={filters.text}
                         onChange={(event) => updateFilters({ text: event.target.value })}
                     />

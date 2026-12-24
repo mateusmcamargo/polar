@@ -58,7 +58,7 @@ div.quota {
     span.track {
         height: 12px;
         overflow: hidden;
-        border-radius: 3px;
+        border-radius: var(--radius-tag);
         background: var(--color-panel-2);
 
         i {

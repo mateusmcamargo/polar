@@ -73,9 +73,9 @@ $breakpoints: (
 @mixin search-icon {
     position: absolute;
     top: 50%;
-    left: 18px;
-    width: 24px;
-    height: 24px;
+    left: 14px;
+    width: 20px;
+    height: 20px;
     color: var(--color-fg-3);
     pointer-events: none;
     transform: translateY(-50%);

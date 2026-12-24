@@ -18,9 +18,6 @@ div.search {
 
     svg.searchIcon {
         @include search-icon;
-        left: 14px;
-        width: 20px;
-        height: 20px;
     }
 
     input.searchInput {
@@ -195,9 +192,6 @@ section.places {
 
         svg {
             @include search-icon;
-            left: 14px;
-            width: 20px;
-            height: 20px;
         }
 
         input {

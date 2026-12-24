@@ -75,7 +75,8 @@ main.page {
         display: inline-flex;
         align-self: flex-start;
         align-items: center;
-        padding: 0 var(--space-4);
+        // the text takes two lines on phones
+        padding: var(--space-2) var(--space-4);
         box-shadow: inset 0 0 0 2px var(--color-ink);
         font-weight: 700;
         text-decoration: none;
