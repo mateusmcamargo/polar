@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import type { PartyAffinityPair, PartyMovementParty } from "@polar/db";
 import { PARTY_COLORS } from "@polar/db/party-colors";
-import { PartyBadge, prefersWhiteText } from "@/components/PartyBadge/PartyBadge";
+import { PartyBadge, partyNameColors, partyTextToken } from "@/components/PartyBadge/PartyBadge";
 import { ScrollSlider } from "@/components/ScrollSlider/ScrollSlider";
 import { TwoRowSlider } from "@/components/TwoRowSlider/TwoRowSlider";
 import { perHundredLabel, percentLabel, quarterName, round2 } from "@/components/PartyMap/movementText";
@@ -134,6 +134,7 @@ function RadarDrawing({ layout, className, selected, others, affinityOf, thresho
                     const chip = chipMetrics(text, layout.rotated);
                     const chipX = round2(anchor === "end" ? -chip.width : anchor === "middle" ? -chip.width / 2 : 0);
                     const partyColor = PARTY_COLORS[acronym]?.color;
+                    const nameColors = partyColor ? partyNameColors(partyColor) : null;
                     return (
                         <g key={acronym}>
                             <circle className={styles.node} data-strong={isStrong || undefined} cx={nodeX} cy={nodeY} r={isStrong ? layout.strongNodeRadius : layout.nodeRadius} />
@@ -149,13 +150,13 @@ function RadarDrawing({ layout, className, selected, others, affinityOf, thresho
                                     y={chip.top}
                                     width={chip.width}
                                     height={chip.height}
-                                    style={partyColor ? { fill: partyColor } : undefined}
+                                    style={nameColors ? { fill: nameColors.fill } : undefined}
                                 />
                                 <text
                                     className={styles.chipText}
                                     x={round2(chipX + CHIP_PADDING)}
                                     y={0}
-                                    style={{ fill: partyColor ? (prefersWhiteText(partyColor) ? "var(--color-on-data-dark)" : "var(--color-on-data-light)") : undefined }}
+                                    style={nameColors ? { fill: partyTextToken(nameColors) } : undefined}
                                 >
                                     {text}
                                 </text>

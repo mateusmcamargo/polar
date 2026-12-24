@@ -2,7 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { PARTY_COLORS } from "@polar/db/party-colors";
-import { prefersWhiteText } from "@/components/PartyBadge/PartyBadge";
+import { partyNameColors } from "@/components/PartyBadge/PartyBadge";
+import { ShareImageFooter } from "@/components/ShareImageFooter/ShareImageFooter";
 import { loadDeputyProfile, loadDeputyYear, parseDeputyId } from "./deputyProfileData";
 
 // share image of the profile, a comic panel recognizable on WhatsApp and social networks (DESIGN.md, "Comic accent")
@@ -54,6 +55,7 @@ export default async function Image({ params }: ImageProps) {
     const plenary = yearData?.annualPage?.plenary;
     const plenaryDays = plenary ? plenary.present + plenary.justifiedAbsences + plenary.unjustifiedAbsences : 0;
     const partyColor = profile?.party ? PARTY_COLORS[profile.party.acronym]?.color : undefined;
+    const nameColors = partyColor ? partyNameColors(partyColor) : null;
 
     const stats = yearData
         ? [
@@ -122,11 +124,10 @@ export default async function Image({ params }: ImageProps) {
                                             style={{
                                                 display: "flex",
                                                 padding: "4px 16px",
-                                                borderRadius: 10,
                                                 fontWeight: 700,
-                                                backgroundColor: partyColor ?? "#FAF9F7",
-                                                color: partyColor && prefersWhiteText(partyColor) ? "#FFFFFF" : INK,
-                                                border: partyColor ? "none" : `2px solid ${INK}`,
+                                                backgroundColor: nameColors?.fill ?? "#FAF9F7",
+                                                color: nameColors?.hasWhiteText ? "#FFFFFF" : INK,
+                                                border: nameColors ? "none" : `2px solid ${INK}`,
                                             }}
                                         >
                                             {profile.party.acronym}
@@ -147,21 +148,10 @@ export default async function Image({ params }: ImageProps) {
                                 </div>
                             ))}
                         </div>
-                        <div
-                            style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                gap: 24,
-                                paddingTop: 12,
-                                borderTop: "2px solid rgba(18, 17, 16, 0.2)",
-                                fontSize: 20,
-                            }}
-                        >
-                            <div style={{ display: "flex" }}>{year ? `polar · dados de ${year}` : "polar"}</div>
-                            <div style={{ display: "flex" }}>
-                                {collectedAt ? `Fonte: Câmara dos Deputados, ${dateFormat.format(collectedAt)}` : "Fonte: Câmara dos Deputados"}
-                            </div>
-                        </div>
+                        <ShareImageFooter
+                            subject={year ? `Dados de ${year}` : null}
+                            source={collectedAt ? `Fonte: Câmara dos Deputados, ${dateFormat.format(collectedAt)}` : "Fonte: Câmara dos Deputados"}
+                        />
                     </div>
                 </div>
             </div>

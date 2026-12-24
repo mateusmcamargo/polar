@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import { plainGlossaryText } from "@polar/db/glossary";
 import { MARCO_PAGES } from "@polar/db/marcos";
 import { projectToMap } from "@/components/LocationMap/projection";
+import { ShareImageFooter } from "@/components/ShareImageFooter/ShareImageFooter";
 import { MAP_HEIGHT, MAP_WIDTH, STATE_SHAPES } from "@/components/StateMap/stateShapes";
 
 // share image of a landmark page, the same comic panel as the ruler share image with the location map where the portrait would be
@@ -113,19 +114,10 @@ export default async function Image({ params }: ImageProps) {
                                 ))}
                             </div>
                         )}
-                        <div
-                            style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                gap: 24,
-                                paddingTop: 12,
-                                borderTop: "2px solid rgba(18, 17, 16, 0.2)",
-                                fontSize: 20,
-                            }}
-                        >
-                            <div style={{ display: "flex" }}>polar · Marcos do Brasil</div>
-                            <div style={{ display: "flex" }}>{reviewedOn ? `Fontes revisadas em ${reviewedOn}` : "Fontes na página"}</div>
-                        </div>
+                        <ShareImageFooter
+                            subject="Marcos do Brasil"
+                            source={reviewedOn ? `Fontes revisadas em ${reviewedOn}` : "Fontes na página"}
+                        />
                     </div>
                 </div>
             </div>

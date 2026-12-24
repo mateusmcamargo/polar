@@ -9,7 +9,8 @@
     --color-fg-3: #5C5956;
     --color-line: rgb(18 17 16 / 0.10);
     --color-line-2: rgb(18 17 16 / 0.18);
-    --color-line-3: rgb(18 17 16 / 0.40);
+    // outline of buttons and fields: 3:1 against the three surfaces, the minimum of WCAG 2.2 for a control
+    --color-line-3: rgb(18 17 16 / 0.47);
     --color-focus: #121110;
 
     // vote colors are fills (badges, seats, bars): the text on each one is picked by contrast, because the green and the
@@ -26,7 +27,7 @@
     --vote-obstruct-on: #FFFFFF;
     --vote-presiding-on: #FFFFFF;
     // the amber that abstention used before, kept for the notices that are not votes (a refused receipt)
-    --color-caution: #A15C00;
+    --color-caution: #995700;
 
     --color-ink: #121110;
     --comic-dot: rgb(18 17 16 / 0.13);
@@ -81,7 +82,7 @@
     --vote-yes-on: #121110;
     --vote-no-on: #FFFFFF;
     --vote-abstain-on: #121110;
-    --vote-obstruct-on: #121110;
+    --vote-obstruct-on: #FFFFFF;
     --vote-presiding-on: #FFFFFF;
     --color-caution: #F2B04B;
 

@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { plainGlossaryText } from "@polar/db/glossary";
 import { findGalleryEntry, RULER_PAGES } from "@polar/db/rulers";
+import { ShareImageFooter } from "@/components/ShareImageFooter/ShareImageFooter";
 
 // share image of a ruler page, the same comic panel as the deputy share image (DESIGN.md, "Comic accent")
 export const alt = "Resumo da história de quem governou o Brasil, no polar";
@@ -103,25 +104,16 @@ export default async function Image({ params }: ImageProps) {
                         {page && (
                             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, fontSize: 24 }}>
                                 {page.tags.map((tag) => (
-                                    <div key={tag} style={{ display: "flex", padding: "4px 14px", borderRadius: 10, border: `2px solid ${INK}` }}>
+                                    <div key={tag} style={{ display: "flex", padding: "4px 14px", border: `2px solid ${INK}` }}>
                                         {tag}
                                     </div>
                                 ))}
                             </div>
                         )}
-                        <div
-                            style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                gap: 24,
-                                paddingTop: 12,
-                                borderTop: "2px solid rgba(18, 17, 16, 0.2)",
-                                fontSize: 20,
-                            }}
-                        >
-                            <div style={{ display: "flex" }}>polar · Governantes do Brasil</div>
-                            <div style={{ display: "flex" }}>{reviewedOn ? `Fontes revisadas em ${reviewedOn}` : "Fontes na página"}</div>
-                        </div>
+                        <ShareImageFooter
+                            subject="Governantes do Brasil"
+                            source={reviewedOn ? `Fontes revisadas em ${reviewedOn}` : "Fontes na página"}
+                        />
                     </div>
                 </div>
             </div>
