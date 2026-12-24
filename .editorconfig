@@ -10,3 +10,7 @@ trim_trailing_whitespace = true
 
 [*.md]
 trim_trailing_whitespace = false
+
+# make only accepts tabs in recipes
+[Makefile]
+indent_style = tab
