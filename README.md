@@ -37,6 +37,10 @@ Novas fontes serão incorporadas, entre elas indicadores socioeconômicos do IBG
 
 Em desenvolvimento. Já estão no ar, em ambiente de desenvolvimento, as páginas de votações e propostas, o perfil de cada deputado com presença e gastos, o movimento dos partidos e as páginas de governantes e marcos. Os dados cobrem os deputados federais.
 
+## Identidade visual
+
+A logo é uma pessoa acima das cadeiras da Câmara: quem vota está acima de quem é eleito. As regras de uso da logo, as cores, a tipografia e a voz do polar estão no [guia da identidade visual](brand/README.md).
+
 ## Código aberto
 
 O código do polar é aberto. Contribuições, sugestões e relatos de erros são bem-vindos pelas issues do GitHub.
