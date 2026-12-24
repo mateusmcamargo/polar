@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
-    <style>
-        .mark { stroke: #121110; fill: #121110; }
-        @media (prefers-color-scheme: dark) {
-            .mark { stroke: #FAFAF9; fill: #FAFAF9; }
-        }
-    </style>
-    <circle class="mark" cx="12" cy="15" r="7" stroke-width="2.5" fill="none"/>
-    <circle class="mark" cx="12" cy="3.5" r="2.5" stroke="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="#121110" d="M0 0H16V16H0Z"/><path fill="#FAFAF9" d="M4 6a4 4 0 1 1 8 0a4 4 0 1 1 -8 0ZM15 6A7 7 0 0 1 12.22 11.58L11.16 9.88A5 5 0 0 0 13 6ZM11.16 12.24A7 7 0 0 1 4.84 12.24L5.9 10.54A5 5 0 0 0 10.1 10.54ZM3.78 11.58A7 7 0 0 1 1 6L3 6A5 5 0 0 0 4.84 9.88Z"/></svg>
