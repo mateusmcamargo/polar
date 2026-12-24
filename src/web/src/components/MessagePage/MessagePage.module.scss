@@ -1,0 +1,61 @@
+@use "mixins" as *;
+@use "comic";
+
+main.page {
+    @include page-gutter;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: calc(var(--content-width-reading) + 2 * var(--page-gutter));
+    margin: 0 auto;
+    padding-block: var(--space-6) var(--space-8);
+
+    div.field {
+        @include comic.comic-field;
+        padding: var(--space-6) var(--space-4) var(--space-7);
+
+        @include from("small") {
+            padding: var(--space-7) var(--space-6);
+        }
+    }
+
+    section.panel {
+        @include comic.comic-panel;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        // room for the offset shadow, which sits outside the box
+        margin-right: 7px;
+        padding: var(--space-5);
+    }
+
+    p.label {
+        @include comic.comic-label;
+        font-weight: 700;
+    }
+
+    h1.title {
+        font-size: var(--text-title);
+    }
+
+    div.actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+
+        a,
+        button {
+            @include control;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: 0 var(--space-4) 0 var(--space-3);
+            text-decoration: none;
+        }
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
