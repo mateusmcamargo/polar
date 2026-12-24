@@ -1,0 +1,181 @@
+@use "mixins" as *;
+
+div.explorer {
+    --stop-size: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 760px;
+
+    p.hint {
+        font-weight: 600;
+    }
+
+    div.trail {
+        position: relative;
+        height: 150px;
+    }
+
+    // the line starts and ends at the center of the first and of the last stop
+    svg.line {
+        position: absolute;
+        inset: 0 calc(var(--stop-size) / 2);
+        width: calc(100% - var(--stop-size));
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+
+        path {
+            fill: none;
+            stroke-width: 6px;
+            vector-effect: non-scaling-stroke;
+        }
+
+        path.track {
+            stroke: var(--color-line-3);
+        }
+
+        path.fill {
+            stroke: var(--color-ink);
+        }
+
+        rect.progress {
+            transform-box: view-box;
+            transform-origin: 0 0;
+            transition: transform var(--duration-fill) var(--ease-standard);
+        }
+    }
+
+    // round like the nodes of the snake trail of the rulers page
+    button.stop {
+        display: grid;
+        position: absolute;
+        top: calc(var(--stop-y) - var(--stop-size) / 2);
+        left: calc(var(--stop-x) * (100% - var(--stop-size)));
+        place-items: center;
+        width: var(--stop-size);
+        height: var(--stop-size);
+        padding: 0;
+        border: 3px solid var(--color-ink);
+        border-radius: var(--radius-pill);
+        background: var(--color-bg);
+        color: var(--color-fg);
+        cursor: pointer;
+        transition:
+            background-color var(--duration-medium) var(--ease-standard),
+            color var(--duration-medium) var(--ease-standard),
+            scale var(--duration-fast) var(--ease-standard);
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        &:hover {
+            background: var(--color-panel-2);
+        }
+
+        &.passed {
+            background: var(--color-ink);
+            color: var(--color-bg);
+        }
+
+        // the current stop is told by the thicker ring too, not only by the yellow
+        &[aria-pressed="true"] {
+            background: var(--color-sticker);
+            color: var(--color-on-sticker);
+            box-shadow: 0 0 0 4px var(--color-ink);
+
+            @media (forced-colors: active) {
+                outline: 4px solid Highlight;
+            }
+        }
+
+        // clears the ring of the current stop
+        &:focus-visible {
+            outline-offset: 6px;
+        }
+    }
+
+    div.panel {
+        @include hairline-border(--color-line-3);
+        padding: var(--space-5);
+        background: var(--color-panel);
+    }
+
+    h3.name {
+        font-size: var(--text-name);
+        font-weight: 700;
+    }
+
+    p.years {
+        color: var(--color-fg-2);
+    }
+
+    ul.people {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin: var(--space-3) 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: var(--space-1) var(--space-3);
+            background: var(--color-panel-2);
+            font-size: var(--text-label);
+        }
+    }
+
+    a.galleryLink {
+        @include touch-target;
+        display: inline-flex;
+        align-items: center;
+        font-weight: 600;
+    }
+
+    div.fromRight,
+    div.fromLeft {
+        animation: era-slide var(--duration-slide) var(--ease-out);
+    }
+
+    div.fromLeft {
+        --slide-from: calc(-1 * var(--slide-distance));
+    }
+
+    div.steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
+    button.step {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: 48px;
+        padding: var(--space-2) var(--space-4);
+        border: 0;
+        background: var(--color-fg);
+        color: var(--color-bg);
+        font-weight: 700;
+        cursor: pointer;
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        &[aria-disabled="true"] {
+            opacity: 0.35;
+            cursor: default;
+        }
+    }
+}
+
+@keyframes era-slide {
+    from {
+        opacity: 0;
+        transform: translateX(var(--slide-from, var(--slide-distance)));
+    }
+}

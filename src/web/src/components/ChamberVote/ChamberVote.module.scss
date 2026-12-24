@@ -1,0 +1,115 @@
+@use "mixins" as *;
+
+div.chamber {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+
+    div.modes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    button.mode {
+        @include choice-button;
+    }
+
+    // remounted when the color changes, so the new buttons slide in
+    div.filters {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        min-width: 0;
+    }
+
+    p.hint {
+        font-size: var(--text-label);
+        font-weight: 600;
+    }
+
+    // from 900 px the parties wrap and there is nothing to drag
+    span.dragHint {
+        @include from("medium") {
+            display: none;
+        }
+    }
+
+    ul.choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // the same button as the legend of the vote page: the badge on the left and the number on the right. The edges are outlines,
+    // because the colored badge would hide an inset shadow
+    button.choice {
+        @include control;
+        display: inline-flex;
+        align-items: stretch;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: none;
+        outline: 1px solid var(--color-line-3);
+        outline-offset: -1px;
+
+        &[aria-pressed="true"] {
+            background: var(--color-panel-2);
+            outline: 3px solid var(--color-ink);
+            outline-offset: -3px;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    span.choiceCount {
+        display: flex;
+        align-items: center;
+        padding: 0 var(--space-3);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    button.party {
+        @include choice-button;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    span.swatch {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        box-shadow: 0 0 0 1px currentColor;
+    }
+
+    span.partyCount {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    span.sentence {
+        display: block;
+    }
+
+    .changed {
+        animation: slide-in var(--duration-slide) var(--ease-out);
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(var(--slide-distance));
+    }
+}

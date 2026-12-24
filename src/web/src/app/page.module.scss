@@ -6,102 +6,225 @@ main.page {
     display: flex;
     flex-direction: column;
     gap: var(--space-7);
-    max-width: calc(var(--content-width-reading) + 2 * var(--page-gutter));
+    max-width: calc(var(--content-width-gallery) + 2 * var(--page-gutter));
     margin: 0 auto;
     padding-block: var(--space-6) var(--space-8);
 
-    section.intro {
+    @include from("medium") {
+        gap: var(--space-8);
+    }
+
+    section.hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-7);
+
+        @include from("medium") {
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            align-items: center;
+        }
+    }
+
+    div.promise {
         display: flex;
         flex-direction: column;
-        gap: var(--space-3);
+        align-items: flex-start;
+        gap: var(--space-4);
 
+        p.audience {
+            font-size: var(--text-label);
+            font-weight: 600;
+        }
+
+        // the only title above --text-title: the promise is what the first screen has to say
         h1.title {
-            font-size: var(--text-title);
+            font-size: clamp(2rem, 8.4vw, 3.25rem);
+            line-height: 1.08;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
         }
 
         p.lead {
-            max-width: 58ch;
+            max-width: 44ch;
             color: var(--color-fg-2);
         }
     }
 
-    ul.shortcuts {
+    a.mainButton {
+        @include comic.comic-sticker;
+        @include comic.comic-pressable;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3);
+        min-height: 60px;
+        // room for the offset shadow
+        margin: var(--space-1) 7px 7px 0;
+        padding: var(--space-3) var(--space-5);
+        font-size: var(--text-name);
+        font-weight: 700;
+        text-decoration: none;
+
+        svg {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            transition: translate var(--duration-fast) var(--ease-standard);
+        }
+
+        &:hover svg {
+            translate: 3px 0;
+        }
+    }
+
+    a.textLink {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        min-height: 44px;
+        font-weight: 600;
+    }
+
+    article.vote {
+        @include hairline-border(--color-line-3);
         display: flex;
         flex-direction: column;
+        gap: var(--space-3);
+        min-width: 0;
+        padding: var(--space-4);
+        background: var(--color-panel);
+
+        @include from("small") {
+            padding: var(--space-5);
+        }
+
+        p.voteDate {
+            color: var(--color-fg-2);
+        }
+
+        h2.voteName {
+            font-size: var(--text-name);
+        }
+
+        // official texts can be very long, the whole one is on the page of the proposition
+        p.ementa {
+            display: -webkit-box;
+            overflow: hidden;
+            color: var(--color-fg-2);
+            font-size: var(--text-label);
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+        }
+    }
+
+    ul.cards,
+    ol.steps {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--space-3);
         margin: 0;
         padding: 0;
         list-style: none;
+
+        @include from("medium") {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        p {
+            color: var(--color-fg-2);
+        }
+    }
+
+    li.card {
+        @include hairline-border(--color-line-3);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-4) var(--space-5);
+        background: var(--color-panel);
+    }
+
+    .cardTitle {
+        font-size: var(--text-name);
+        font-weight: 700;
+    }
+
+    ol.steps {
+        gap: var(--space-5);
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-4);
+        }
+
+        span.stepNumber {
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            background: var(--color-fg);
+            color: var(--color-bg);
+            font-size: var(--text-name);
+            font-weight: 700;
+        }
     }
 
     a.shortcut {
         @include hairline-border(--color-line-3);
         display: grid;
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         gap: var(--space-4);
+        height: 100%;
         padding: var(--space-4);
         background: var(--color-panel);
         color: var(--color-fg);
         text-decoration: none;
+
         &:hover {
             background: var(--color-panel-2);
         }
-    }
 
-    // the arrow of a shortcut moves a little toward where the link goes
-    a.shortcut:hover svg.chevron {
-        translate: 3px 0;
-    }
+        svg.icon {
+            width: 32px;
+            height: 32px;
+        }
 
-    svg.icon {
-        width: 32px;
-        height: 32px;
-    }
-
-    span.body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-    }
-
-    span.label {
-        @include block-label-title;
-        color: var(--color-fg-3);
-    }
-
-    span.name {
-        font-size: var(--text-name);
-        font-weight: 700;
-    }
-
-    span.text {
-        color: var(--color-fg-2);
-        font-size: var(--text-label);
-    }
-
-    svg.chevron {
-        width: 24px;
-        height: 24px;
-        color: var(--color-fg-3);
-        transition: translate var(--duration-fast) var(--ease-standard);
-    }
-
-    div.noticeField {
-        @include comic.comic-field;
-        padding: var(--space-6) var(--space-4) var(--space-7);
-
-        div.notice {
-            @include comic.comic-panel;
+        span.body {
             display: flex;
             flex-direction: column;
-            gap: var(--space-2);
-            max-width: 34ch;
-            padding: var(--space-4) var(--space-5);
+            gap: var(--space-1);
+        }
 
-            p.noticeLabel {
-                @include comic.comic-label;
-            }
+        svg.chevron {
+            width: 24px;
+            height: 24px;
+            color: var(--color-fg-3);
+            transition: translate var(--duration-fast) var(--ease-standard);
+        }
+
+        // the arrow moves a little toward where the link goes
+        &:hover svg.chevron {
+            translate: 3px 0;
+        }
+    }
+
+    section.closing {
+        @include section-opening;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+
+        h2.closingTitle {
+            font-size: var(--text-title);
+            text-wrap: balance;
+        }
+
+        p.growing {
+            color: var(--color-fg-2);
         }
     }
 }

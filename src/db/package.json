@@ -11,6 +11,7 @@
         "./rulers": "./src/rulers/index.ts",
         "./marcos": "./src/marcos/index.ts",
         "./glossary": "./src/glossary.ts",
+        "./news": "./src/news.ts",
         "./vote-summaries": "./src/votes/summaries.ts"
     },
     "scripts": {

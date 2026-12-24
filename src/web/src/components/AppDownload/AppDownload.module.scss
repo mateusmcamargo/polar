@@ -1,0 +1,75 @@
+@use "mixins" as *;
+@use "comic";
+
+section.field {
+    @include comic.comic-field;
+    padding: var(--space-7) var(--space-4);
+    // clears the sticky header
+    scroll-margin-top: 88px;
+
+    // no dots behind the text: the steps are read with attention
+    div.panel {
+        @include comic.comic-note;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        max-width: 640px;
+        padding: var(--space-4);
+        color: var(--color-fg);
+
+        @include from("small") {
+            padding: var(--space-5);
+        }
+    }
+
+    h2.title {
+        font-size: var(--text-title);
+        font-weight: 700;
+    }
+
+    div.phones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    button.phone {
+        @include choice-button;
+        padding: 0 var(--space-4);
+    }
+
+    ol.steps {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        margin: var(--space-2) 0 0;
+        padding-left: 1.4em;
+
+        &.changed {
+            animation: steps-slide var(--duration-slide) var(--ease-out);
+        }
+    }
+
+    ul.stores {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3) var(--space-5);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            @include touch-target;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+        }
+    }
+}
+
+@keyframes steps-slide {
+    from {
+        opacity: 0;
+        transform: translateX(var(--slide-distance));
+    }
+}

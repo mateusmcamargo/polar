@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { VoteSeat } from "@polar/db";
+import { PARTY_COLORS } from "@polar/db/party-colors";
 import { NO_PARTY_ACRONYM, partyLabel } from "@/components/Hemicycle/chamberParties";
 import { CENTER_X, CENTER_Y, HEMICYCLE_HEIGHT, HEMICYCLE_WIDTH, layoutSeats, SEAT_SIZE } from "@/components/Hemicycle/seatLayout";
 import { NAV_FORWARD } from "@/components/PageTransition/PageTransition";
@@ -12,6 +13,9 @@ import { deputyVoteHref } from "@/components/VoterList/deputyVoteHref";
 import styles from "./VoteHemicycle.module.scss";
 
 const DESKTOP_QUERY = "(min-width: 900px)";
+const NEUTRAL_SEAT_COLOR = "var(--color-fg-3)";
+
+export type SeatColorMode = "vote" | "party";
 
 const SEAT_CLASSES: Readonly<Record<string, string | undefined>> = {
     YES: styles.yes,
@@ -29,7 +33,7 @@ function choiceRank(choice: string): number {
 
 // parties in the given order (the same as the hemicycle of /deputados), parties missing from it after them, no party last;
 // inside a party the seats go by choice, so each slice shows how the party split
-function orderSeats(seats: readonly VoteSeat[], partyOrder: readonly string[]): VoteSeat[][] {
+export function orderSeats(seats: readonly VoteSeat[], partyOrder: readonly string[]): VoteSeat[][] {
     const seatsByParty = new Map<string, VoteSeat[]>();
     for (const seat of seats) {
         const acronym = seat.partyAcronym ?? NO_PARTY_ACRONYM;
@@ -63,10 +67,26 @@ interface VoteHemicycleProps {
     // the vote of the seats: a click on a seat opens the deputy already focused on this vote
     voteId: string;
     occurredAt: Date;
+    // what the fill of a seat says: the vote (default) or the party of the deputy
+    colorMode?: SeatColorMode;
+    // last sentence of the accessible description, for a page that has no list of voters below the drawing
+    descriptionNote?: string;
+    // the slices of the parties rise in turn when the drawing comes into view
+    hasEntry?: boolean;
 }
 
 // one seat per deputy, colored by the vote; the list of voters is the accessible equivalent of the drawing
-export function VoteHemicycle({ seats, partyOrder, litIds, focusedId, voteId, occurredAt }: Readonly<VoteHemicycleProps>) {
+export function VoteHemicycle({
+    seats,
+    partyOrder,
+    litIds,
+    focusedId,
+    voteId,
+    occurredAt,
+    colorMode = "vote",
+    descriptionNote = "A lista abaixo traz os mesmos dados.",
+    hasEntry = false,
+}: Readonly<VoteHemicycleProps>) {
     const router = useRouter();
     const figureRef = useRef<HTMLElement>(null);
     const tooltipRef = useRef<HTMLDivElement>(null);
@@ -77,36 +97,46 @@ export function VoteHemicycle({ seats, partyOrder, litIds, focusedId, voteId, oc
     const seatList = useMemo(() => ordered.flat(), [ordered]);
     const litCount = litIds ? seats.filter((seat) => litIds.has(seat.deputyId)).length : seats.length;
 
-    // drawn once per filter change: hovering never re-renders the 513 seats
+    // drawn once per filter or color change: hovering never re-renders the 513 seats
     const seatElements = useMemo(() => {
         let seatIndex = 0;
-        return ordered.map((partySeats, partyIndex) => (
-            <g key={partySeats[0]?.partyAcronym ?? NO_PARTY_ACRONYM}>
-                {partySeats.map((seat, indexInParty) => {
-                    const position = positions[partyIndex]?.[indexInParty];
-                    const index = seatIndex++;
-                    if (!position) {
-                        return null;
-                    }
-                    const isDimmed = litIds !== null && !litIds.has(seat.deputyId);
-                    const classNames = [SEAT_CLASSES[seat.choice], isDimmed ? styles.dimmed : "", seat.deputyId === focusedId ? styles.focused : ""];
-                    return (
-                        <rect
-                            key={seat.deputyId}
-                            data-seat={index}
-                            className={classNames.filter(Boolean).join(" ")}
-                            x={(position.x - SEAT_SIZE / 2).toFixed(2)}
-                            y={(position.y - SEAT_SIZE / 2).toFixed(2)}
-                            width={SEAT_SIZE}
-                            height={SEAT_SIZE}
-                            rx={1.6}
-                            transform={`rotate(${position.rotation} ${position.x} ${position.y})`}
-                        />
-                    );
-                })}
-            </g>
-        ));
-    }, [ordered, positions, litIds, focusedId]);
+        return ordered.map((partySeats, partyIndex) => {
+            const acronym = partySeats[0]?.partyAcronym ?? NO_PARTY_ACRONYM;
+            const partyFill = colorMode === "party" ? { fill: PARTY_COLORS[acronym]?.color ?? NEUTRAL_SEAT_COLOR } : undefined;
+            const seatRects = partySeats.map((seat, indexInParty) => {
+                const position = positions[partyIndex]?.[indexInParty];
+                const index = seatIndex++;
+                if (!position) {
+                    return null;
+                }
+                const isDimmed = litIds !== null && !litIds.has(seat.deputyId);
+                const classNames = [
+                    colorMode === "party" ? styles.party : SEAT_CLASSES[seat.choice],
+                    isDimmed ? styles.dimmed : "",
+                    seat.deputyId === focusedId ? styles.focused : "",
+                ];
+                return (
+                    <rect
+                        key={seat.deputyId}
+                        data-seat={index}
+                        className={classNames.filter(Boolean).join(" ")}
+                        x={(position.x - SEAT_SIZE / 2).toFixed(2)}
+                        y={(position.y - SEAT_SIZE / 2).toFixed(2)}
+                        width={SEAT_SIZE}
+                        height={SEAT_SIZE}
+                        rx={1.6}
+                        transform={`rotate(${position.rotation} ${position.x} ${position.y})`}
+                        style={partyFill}
+                    />
+                );
+            });
+            return (
+                <g key={acronym} data-reveal={hasEntry ? "rise" : undefined}>
+                    {seatRects}
+                </g>
+            );
+        });
+    }, [ordered, positions, litIds, focusedId, colorMode, hasEntry]);
 
     function seatFromEvent(target: EventTarget): VoteSeat | null {
         const index = target instanceof Element ? target.getAttribute("data-seat") : null;
@@ -138,7 +168,9 @@ export function VoteHemicycle({ seats, partyOrder, litIds, focusedId, voteId, oc
         .filter(({ count }) => count > 0)
         .map(({ choice, count }) => `${VOTE_CHOICE_WORDS[choice]}, ${count}`)
         .join("; ");
-    const description = `Semicírculo com ${seats.length} cadeiras, uma por deputado, agrupadas por partido e coloridas pelo voto: ${countsText}. A lista abaixo traz os mesmos dados.`;
+    const partiesText = ordered.map((partySeats) => `${partyLabel(partySeats[0]?.partyAcronym ?? NO_PARTY_ACRONYM)}, ${partySeats.length}`).join("; ");
+    const colorsText = colorMode === "party" ? `na cor de cada partido: ${partiesText}` : `coloridas pelo voto: ${countsText}`;
+    const description = `Semicírculo com ${seats.length} cadeiras, uma por deputado, agrupadas por partido e ${colorsText}. ${descriptionNote}`;
 
     return (
         <figure className={styles.figure} ref={figureRef}>
