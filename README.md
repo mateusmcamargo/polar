@@ -47,14 +47,11 @@ O código do polar é aberto. Contribuições, sugestões e relatos de erros sã
 
 ## Como rodar localmente
 
-Pré-requisitos: Node.js 24 ou superior, pnpm e Docker.
+Pré-requisitos: Node.js 24 ou superior, pnpm, Docker e make.
 
 ```bash
-pnpm install
-cp .env.example .env
-pnpm db:up
-pnpm db:generate
-pnpm dev
+make setup
+make dev
 ```
 
-O site fica disponível em `http://localhost:3000`.
+O site fica disponível em `http://localhost:3000`. O `make setup` só é necessário na primeira vez. Use `make` para ver todos os comandos e `make verify` antes de enviar uma mudança.
